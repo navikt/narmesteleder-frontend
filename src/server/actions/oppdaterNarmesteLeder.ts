@@ -19,7 +19,7 @@ import {
 import { NARMESTE_LEDER_FALLBACK_ERROR_DETAIL } from "../narmesteLederErrorUtils";
 
 const getLineManagerPutPath = (requirementId: string) =>
-  `${getServerEnv().NARMESTELEDER_BACKEND_HOST}/api/v1/linemanager/requirement/${requirementId}`;
+  `${getServerEnv().NARMESTELEDER_BACKEND_HOST}/api/v1/linemanager/requirement/${encodeURIComponent(requirementId)}`;
 
 export const oppdaterNarmesteLeder = async (
   requirementId: string,
