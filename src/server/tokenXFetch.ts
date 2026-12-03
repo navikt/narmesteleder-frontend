@@ -6,6 +6,7 @@ import {
   validateTokenAndGetTokenXOrRedirectWithoutLogging,
   validateTokenAndGetTokenXWithoutLogging,
 } from "@/server/auth/tokenX";
+import { getServerEnv } from "@/env-variables/serverEnv";
 import { getBackendRequestHeaders, type TokenXTargetApi } from "./helpers";
 import {
   createFrontendError,
@@ -26,6 +27,26 @@ import {
 
 const createSafeFrontendError = () =>
   createFrontendError(NARMESTE_LEDER_FALLBACK_ERROR_DETAIL);
+
+const getTrustedBackendOrigin = (targetApi: TokenXTargetApi): string => {
+  const env = getServerEnv();
+  switch (targetApi) {
+    case TokenXTargetApi.NARMESTELEDER_BACKEND:
+      return new URL(env.NARMESTELEDER_BACKEND_HOST).origin;
+    default:
+      throw new Error(`Missing trusted backend origin mapping for target api: ${targetApi}`);
+  }
+};
+
+const isTrustedEndpoint = (endpoint: string, targetApi: TokenXTargetApi): boolean => {
+  try {
+    const parsedEndpoint = new URL(endpoint);
+    const trustedOrigin = getTrustedBackendOrigin(targetApi);
+    return parsedEndpoint.protocol === "https:" && parsedEndpoint.origin === trustedOrigin;
+  } catch {
+    return false;
+  }
+};
 
 const getTokenXOrRedirect = async (
   redirectAfterLoginUrl: string,
@@ -217,6 +238,14 @@ export async function tokenXFetchUpdate({
   requestBody: unknown;
   method?: "POST" | "PUT" | "DELETE";
 }): Promise<TokenXFetchUpdateResult> {
+  if (!isTrustedEndpoint(endpoint, targetApi)) {
+    logRuntimeError(operation, RuntimeErrorCode.UPSTREAM_HTTP_ERROR);
+    return {
+      success: false,
+      errorDetail: NARMESTE_LEDER_FALLBACK_ERROR_DETAIL,
+    };
+  }
+
   let oboToken: string;
   try {
     oboToken = await validateTokenAndGetTokenXWithoutLogging(targetApi);
