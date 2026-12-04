@@ -15,7 +15,8 @@
       "!build",
       "!.github/skills/**/scripts",
       "!.github/skills/**/references",
-      "!nais"
+      "!nais",
+      "!**/*.md"
     ]
   },
   "formatter": {
