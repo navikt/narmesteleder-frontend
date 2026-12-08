@@ -11,7 +11,7 @@ on:
 
 jobs:
   next-app:
-    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/next-app-v2.yaml@fb7417837c60c68a7acc6a999fc4435a35531d29 # v1.0.0
+    uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/next-app-v2.yaml@346177fbc99eea4ecbbe64dad6542ab656370316 # v1.5.0
     permissions:
       contents: read
       id-token: write
