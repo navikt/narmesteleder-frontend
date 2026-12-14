@@ -63,5 +63,5 @@ spec:
     outbound:
       rules:
         - application: nav-dekoratoren
-          namespace: personbruker
+          namespace: navno
         - application: esyfo-narmesteleder
