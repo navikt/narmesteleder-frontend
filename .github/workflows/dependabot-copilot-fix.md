@@ -72,7 +72,7 @@ permissions:
 
 runtimes:
   node:
-    version: "24"
+    version: "26"
 
 network:
   allowed:
