@@ -22,5 +22,5 @@ jobs:
     with:
       app: narmesteleder-frontend
       base-path: /arbeidsgiver/ansatte/narmesteleder
-      node-version: 24.x
+      node-version: "26"
       run-e2e-tests: true
